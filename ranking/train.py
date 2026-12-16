@@ -3,7 +3,6 @@ import hashlib
 import platform
 from pathlib import Path
 
-import mlflow
 import pandas as pd
 from catboost import CatBoostClassifier, CatBoostRanker, Pool
 
@@ -54,6 +53,8 @@ def train_and_predict(kind, train, valid):
 
 
 def main():
+    import mlflow
+
     parser = argparse.ArgumentParser(description="Сравнить CatBoost и pctr по NDCG@10.")
     parser.add_argument("--model", choices=["both", "classifier", "ranker"], default="both")
     args = parser.parse_args()

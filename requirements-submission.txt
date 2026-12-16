@@ -1,0 +1,9 @@
+catboost==1.2.10
+numpy==2.4.6
+pandas==3.1.2
+pyarrow==26.0.1
+requests==2.34.2
+torch==2.10.0
+transformers==5.27.1
+tokenizers==0.23.3
+huggingface-hub==2.7.0

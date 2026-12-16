@@ -7,3 +7,7 @@ __pycache__/
 .ipynb_checkpoints/
 *.csv
 *.csv.gz
+*.cbm
+*.cbsnapshot
+*.safetensors
+*.gguf
