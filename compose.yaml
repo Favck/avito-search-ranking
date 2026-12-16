@@ -1,0 +1,5 @@
+services:
+  submission:
+    build: .
+    volumes:
+      - ./data:/app/data

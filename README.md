@@ -4,13 +4,25 @@ CatBoostRanker сортирует объявления внутри каждой
 
 ## Запуск с нуля
 
+### Docker Compose
+
+Запусти Docker Desktop или Docker Engine с Compose. [Скачай репозиторий в ZIP](https://github.com/Favck/avito-search-ranking/archive/refs/heads/main.zip), распакуй и выполни в папке с `compose.yaml` одну команду.
+
+```bash
+docker compose up --build
+```
+
+Docker установит Python и зависимости. Скрипт скачает данные и MiniLM, обучит CatBoostRanker и упакует прогнозы. В контейнере вычисления идут на CPU, поэтому первый запуск может занять несколько часов.
+
+**Файл для Stepik** появится на компьютере в `data/submission-ranker-tpe/submission-top10.txt`. Скопируй его содержимое в поле ответа. Папка `data/` сохраняется после остановки контейнера. Если расчёт прервался, повтори команду.
+
 ### В браузере без установки программ
 
 [**Открыть решение в Google Colab**](https://colab.research.google.com/github/Favck/avito-search-ranking/blob/main/notebooks/submission.ipynb)
 
 Войди в Google, выбери GPU T4, если он доступен, и нажми **«Среда выполнения → Выполнить все»**. Ноутбук скачает код, подготовит окружение и запустит решение. После завершения браузер предложит сохранить `submission-top10.txt`. Сохрани файл до отключения среды Colab.
 
-### Локально одной командой
+### Локально без Docker
 
 Для macOS или Linux нужны Git, Python 3.11 с модулем `venv` и `make`. В Windows можно использовать WSL или Colab.
 
@@ -33,6 +45,7 @@ git clone https://github.com/Favck/avito-search-ranking.git && cd avito-search-r
 
 | Путь | Что здесь |
 |---|---|
+| `Dockerfile`, `compose.yaml` | Сборка окружения и запуск финального решения |
 | `notebooks/submission.ipynb` | Запуск финального решения в Colab |
 | `ranking/download_data.py` | Скачивание и проверка данных |
 | `data/` | Исходные данные, кэш признаков, модели и прогнозы |

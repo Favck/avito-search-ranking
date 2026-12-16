@@ -1,0 +1,6 @@
+**
+!requirements-submission.txt
+!pack_submission.py
+!ranking/
+!ranking/*.py
+ranking/__pycache__/
